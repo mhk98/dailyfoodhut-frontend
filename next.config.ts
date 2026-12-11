@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "apireact.digitalever.com.bd",
+        hostname: "api.dailyfoodhut.com",
         pathname: "/images/**",
       },
 
