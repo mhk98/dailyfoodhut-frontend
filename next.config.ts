@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://api.dailyfoodhut.com";
+  const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "https://api.dailyfoodhut.com"; // http থেকে https
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -38,6 +38,7 @@ const nextConfig: NextConfig = {
   },
 
   images: {
+     unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
