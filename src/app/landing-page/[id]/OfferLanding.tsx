@@ -4,6 +4,7 @@ import type { DeliveryArea } from "@/services/deliveryAreaService";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import type { ComboOffer } from "@/services/comboService";
 import OfferCarousel from "./OfferCarousel";
+import { getVideoEmbedUrl } from "@/lib/videoEmbed";
 import LandingCheckoutForm, {
   type CheckoutLabels,
   type CheckoutSettings,
@@ -27,7 +28,7 @@ const DEFAULT_LABELS: CheckoutLabels = {
   paymentLabel: "পেমেন্ট মেথড",
   codLabel: "Cash on Delivery",
   codDescription: "পণ্য হাতে পেয়ে টাকা দিন",
-  buttonText: "অর্ডার কনফার্ম করুন",
+  buttonText: "Order Confirm",
   placingText: "প্রসেস হচ্ছে...",
   policyTitle: "হোম ডেলিভারি পলিসি",
   summaryTitle: "অর্ডার বিবরণ",
@@ -93,6 +94,7 @@ function resolveColors(saved: Record<string, string> = {}) {
 // get the current default.
 const OLD_DEFAULT_LABELS: Partial<CheckoutLabels> = {
   phonePlaceholder: "০ দিয়ে শুরু করে ১১ সংখ্যার মোবাইল নম্বর দিন",
+  buttonText: "অর্ডার কনফার্ম করুন",
 };
 
 function withoutOldDefaults(labels: CheckoutLabels): CheckoutLabels {
@@ -154,6 +156,7 @@ export default function OfferLanding({
     ...((data.checkoutForm as Partial<CheckoutLabels>) || {}),
   });
   const headlines = textList(data.headlines);
+  const videoEmbedUrl = getVideoEmbedUrl(text(data.videoUrl));
   const features = textList(data.features);
   const featureTitle = text(data.featureTitle);
   const carouselTitle = text(data.carouselTitle);
@@ -187,7 +190,10 @@ export default function OfferLanding({
       className="landing-root min-h-screen pb-20 md:pb-0"
       style={{ backgroundColor: colors.pageBg, color: colors.textColor }}
     >
-      <div className="mx-auto max-w-[1140px] space-y-2 pt-2 sm:px-4 md:pt-3">
+      <div
+        className="mx-auto max-w-[1140px] space-y-2 pt-2 sm:px-4 md:pt-3"
+        style={{ backgroundColor: colors.sectionBg }}
+      >
         {showLogo ? (
           <div className="px-4 py-3 md:py-4" style={sectionStyle}>
             <img
@@ -212,7 +218,41 @@ export default function OfferLanding({
         ))}
 
         {bannerUrl ? (
-          <img src={bannerUrl} alt={page.title} className="block w-full" />
+          <div>
+            <div className="flex justify-center px-4 py-3 md:py-4" style={sectionStyle}>
+              <a
+                href="#order-now"
+                className="inline-block rounded-sm px-6 py-2.5 text-base font-bold shadow-md transition hover:opacity-90 md:px-10 md:py-3.5 md:text-xl"
+                style={accentButton}
+              >
+                {ctaText}
+              </a>
+            </div>
+            <img src={bannerUrl} alt={page.title} className="block w-full" />
+            <div className="flex justify-center px-4 py-3 md:py-4" style={sectionStyle}>
+              <a
+                href="#order-now"
+                className="inline-block rounded-sm px-6 py-2.5 text-base font-bold shadow-md transition hover:opacity-90 md:px-10 md:py-3.5 md:text-xl"
+                style={accentButton}
+              >
+                {ctaText}
+              </a>
+            </div>
+          </div>
+        ) : null}
+
+        {videoEmbedUrl ? (
+          <div className="px-2 py-4 md:px-4 md:py-6" style={sectionStyle}>
+            <div className="mx-auto aspect-video w-full overflow-hidden rounded-lg bg-black shadow-sm">
+              <iframe
+                src={videoEmbedUrl}
+                title={page.title || "Campaign video"}
+                className="h-full w-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
         ) : null}
 
         {data.showCarousel !== false ? (

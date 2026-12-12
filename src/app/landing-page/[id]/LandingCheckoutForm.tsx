@@ -598,18 +598,30 @@ export default function LandingCheckoutForm({
                 </p>
               ) : null}
 
-              <button
-                type="button"
-                onClick={order.placeOrder}
-                disabled={order.saving}
-                className="flex items-center justify-center gap-2.5 rounded-lg py-4 text-base font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-80"
-                style={{
-                  background: order.saving ? "#aaa" : colors.confirmButtonBg,
-                }}
+              {/* Mobile: fixed above the bottom tab bar so it is always reachable.
+                  Desktop: stays in place inside the form. */}
+              <div
+                className="fixed inset-x-0 z-[89] border-t border-slate-200 bg-white px-3 py-2.5 md:static md:border-0 md:bg-transparent md:p-0"
+                style={{ bottom: "calc(64px + env(safe-area-inset-bottom))" }}
               >
-                <CheckIcon />
-                {order.saving ? labels.placingText : labels.buttonText}
-              </button>
+                <button
+                  type="button"
+                  onClick={order.placeOrder}
+                  disabled={order.saving}
+                  className="flex w-full items-center justify-center gap-3 rounded-lg py-4 text-base font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-80"
+                  style={{
+                    background: order.saving ? "#aaa" : colors.confirmButtonBg,
+                  }}
+                >
+                  <CheckIcon />
+                  <span>{order.saving ? labels.placingText : labels.buttonText}</span>
+                  <span className="opacity-60">|</span>
+                  <span>Total ৳{fmt(order.total)}</span>
+                </button>
+              </div>
+              {/* Keeps the content below the fixed bar visible on mobile. */}
+              <div className="h-[84px] md:hidden" aria-hidden />
+
 
               {show.showPolicy ? (
                 <details className="delivery-policy">
