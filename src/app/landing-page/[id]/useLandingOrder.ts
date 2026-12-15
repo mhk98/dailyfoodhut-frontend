@@ -29,6 +29,8 @@ export interface LandingOrderOption {
   originalPrice: number;
   image: string;
   freeShipping?: boolean;
+  // Admin's "Default select": already in the cart when the page opens.
+  defaultSelected?: boolean;
   // Admin-priced variations to pick from; a picked one is sent as variantId/variantLabel.
   variants?: LandingVariant[];
   variantId?: number;
@@ -150,9 +152,12 @@ export function useLandingOrder({
   demo = false,
   messages,
 }: UseLandingOrderOptions) {
-  const [selected, setSelected] = useState<SelectedProduct[]>(() =>
-    options[0] ? [{ ...options[0], qty: 1 }] : [],
-  );
+  const [selected, setSelected] = useState<SelectedProduct[]>(() => {
+    // Items the admin marked "Default select" start in the cart; otherwise the first one.
+    const preset = options.filter((option) => option.defaultSelected);
+    if (preset.length) return preset.map((option) => ({ ...option, qty: 1 }));
+    return options[0] ? [{ ...options[0], qty: 1 }] : [];
+  });
   const [customer, setCustomer] = useState<LandingCustomer>(EMPTY_CUSTOMER);
   const [shipping, setShipping] = useState<LandingShipping>(initialShipping);
   const [saving, setSaving] = useState(false);

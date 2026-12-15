@@ -4,6 +4,8 @@ export interface LandingProductOption {
   id?: string | number;
   productId?: string | number;
   name?: string;
+  /** Added to the cart as soon as the landing page opens. */
+  defaultSelected?: boolean;
   price?: string | number;
   originalPrice?: string | number;
   image?: string;

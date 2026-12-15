@@ -142,6 +142,7 @@ export default function LandingCheckoutForm({
       price: entry.price,
     })),
     deliveryAreaIds: combo.deliveryAreaIds || [],
+    defaultSelected: Boolean(combo.defaultSelected),
   }));
   // Areas every selected combo ships to (a combo with none set allows all); null = no limit.
   const [allowedAreaIds, setAllowedAreaIds] = useState<number[] | null>(null);

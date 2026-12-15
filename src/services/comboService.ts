@@ -26,6 +26,8 @@ export interface ComboOffer {
   offerPrice: number;
   /** Delivery areas this combo ships to; empty = all. */
   deliveryAreaIds?: number[];
+  /** Set by the landing page setup ("Default select"), not by the API. */
+  defaultSelected?: boolean;
   items: ComboItem[];
   inStock: boolean;
 }

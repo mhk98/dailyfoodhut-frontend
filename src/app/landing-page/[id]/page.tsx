@@ -78,12 +78,22 @@ function toImageUrl(file?: string | null) {
 }
 
 // Combos picked in the admin's "Combo Offers" list; none picked = show every active combo.
-function selectCombos(combos: ComboOffer[], comboIds: unknown): ComboOffer[] {
+// The admin's "Default select" combos are flagged so they start in the cart.
+function selectCombos(
+  combos: ComboOffer[],
+  comboIds: unknown,
+  defaultComboIds: unknown,
+): ComboOffer[] {
   const ids = Array.isArray(comboIds) ? comboIds.map(Number).filter(Boolean) : [];
-  if (!ids.length) return combos;
-  return ids
-    .map((id) => combos.find((combo) => Number(combo.Id) === id))
-    .filter((combo): combo is ComboOffer => Boolean(combo));
+  const defaults = new Set(
+    Array.isArray(defaultComboIds) ? defaultComboIds.map(Number).filter(Boolean) : [],
+  );
+  const picked = ids.length
+    ? ids
+        .map((id) => combos.find((combo) => Number(combo.Id) === id))
+        .filter((combo): combo is ComboOffer => Boolean(combo))
+    : combos;
+  return picked.map((combo) => ({ ...combo, defaultSelected: defaults.has(Number(combo.Id)) }));
 }
 
 function imageList(value: unknown) {
@@ -137,6 +147,7 @@ function buildProductOptions(
         ),
         image: toImageUrl(String(item.image || page.bannerImageUrl || image)),
         freeShipping: isFreeShipping(item.productId),
+        defaultSelected: Boolean(item.defaultSelected),
         ...(variants.length ? { variants } : {}),
       };
     })
@@ -232,7 +243,7 @@ export default async function LandingPage({ params }: PageProps) {
         reviewImages={imageList(regularData.reviewCarouselImages)}
         siteName={settings.metaTitle || "Daily Food Hut"}
         options={buildProductOptions(page, bannerUrl)}
-        combos={selectCombos(combos, regularData.comboIds)}
+        combos={selectCombos(combos, regularData.comboIds, regularData.defaultComboIds)}
         deliveryInside={deliveryInside}
         deliveryOutside={deliveryOutside}
         deliveryAreas={deliveryAreas}
